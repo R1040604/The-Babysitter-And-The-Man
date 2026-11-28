@@ -1,9 +1,9 @@
-import * as THREE from 'three/webgpu';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import './style.css';
+import * as THREE from "three/webgpu";
+import {OrbitControls} from "three/addons/controls/OrbitControls.js";
+import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";
+import "./style.css";
 
-const canvas = document.querySelector('#scene');
+const canvas = document.querySelector("#scene");
 const renderer = new THREE.WebGPURenderer({
   canvas,
   antialias: true,
@@ -32,11 +32,11 @@ directionalLight.position.set(3, 4, 5);
 scene.add(directionalLight);
 
 const loader = new GLTFLoader();
-const model = await loader.loadAsync('/models/cozy_living_room.glb');
+const model = await loader.loadAsync("/models/cozy_living_room.glb");
 const room = model.scene;
 scene.add(room);
 
-const roof = room.getObjectByName('Rooftop livingroom');
+const roof = room.getObjectByName("Rooftop livingroom");
 if (roof) {
   roof.visible = false;
 }
@@ -56,7 +56,7 @@ renderer.setAnimationLoop(() => {
   renderer.render(scene, camera);
 });
 
-window.addEventListener('resize', () => {
+window.addEventListener("resize", () => {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));

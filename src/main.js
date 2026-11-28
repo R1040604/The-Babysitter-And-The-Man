@@ -17,7 +17,7 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xc7d3cb);
 
 const camera = new THREE.PerspectiveCamera(
-  45,
+  60,
   window.innerWidth / window.innerHeight,
   0.1,
   100,
@@ -35,19 +35,13 @@ const model = await loader.loadAsync('/models/cozy_living_room.glb');
 const room = model.scene;
 scene.add(room);
 
-room.updateMatrixWorld(true);
-const bounds = new THREE.Box3().setFromObject(room);
-const center = bounds.getCenter(new THREE.Vector3());
-const sphere = bounds.getBoundingSphere(new THREE.Sphere());
+const roof = room.getObjectByName('Rooftop livingroom');
+if (roof) {
+  roof.visible = false;
+}
 
-
-const direction = new THREE.Vector3(0.7, 0.45, 1).normalize();
-const distance =
-  sphere.radius / Math.sin(THREE.MathUtils.degToRad(camera.fov * 0.5));
-camera.position.copy(center).addScaledVector(direction, distance * 1.15);
-camera.near = Math.max(distance / 100, 0.01);
-camera.far = Math.max(distance * 20, 100);
-camera.lookAt(center);
+camera.position.set(-0.65, 0.55, -0.65);
+camera.lookAt(0.15, 0.55, 0.05);
 camera.updateProjectionMatrix();
 
 renderer.setAnimationLoop(() => {

@@ -1,8 +1,9 @@
-import * as THREE from 'three/webgpu';
-import { color } from 'three/tsl';
-import './style.css';
+import * as THREE from "three/webgpu";
+import {OrbitControls} from "three/addons/controls/OrbitControls.js";
+import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";
+import "./style.css";
 
-const canvas = document.querySelector('#scene');
+const canvas = document.querySelector("#scene");
 const renderer = new THREE.WebGPURenderer({
   canvas,
   antialias: true,
@@ -11,24 +12,17 @@ const renderer = new THREE.WebGPURenderer({
 await renderer.init();
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x101512);
+scene.background = new THREE.Color(0xc7d3cb);
 
 const camera = new THREE.PerspectiveCamera(
-  45,
+  60,
   window.innerWidth / window.innerHeight,
   0.1,
   100,
 );
-camera.position.set(0, 0, 4);
-
-const geometry = new THREE.BoxGeometry(1.5, 1.5, 1.5);
-const material = new THREE.MeshStandardNodeMaterial();
-material.colorNode = color(0x45d483);
-
-const cube = new THREE.Mesh(geometry, material);
-scene.add(cube);
 
 const ambientLight = new THREE.AmbientLight(0xffffff, 1.2);
 scene.add(ambientLight);
@@ -37,13 +31,32 @@ const directionalLight = new THREE.DirectionalLight(0xffffff, 2);
 directionalLight.position.set(3, 4, 5);
 scene.add(directionalLight);
 
+const loader = new GLTFLoader();
+const model = await loader.loadAsync("/models/cozy_living_room.glb");
+const room = model.scene;
+scene.add(room);
+
+const roof = room.getObjectByName("Rooftop livingroom");
+if (roof) {
+  roof.visible = false;
+}
+
+camera.position.set(-0.65, 0.55, -0.65);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0.15, 0.55, 0.05);
+controls.enableDamping = true;
+controls.dampingFactor = 0.06;
+controls.minDistance = 0.2;
+controls.maxDistance = 4;
+controls.update();
+camera.updateProjectionMatrix();
+
 renderer.setAnimationLoop(() => {
-  cube.rotation.x += 0.006;
-  cube.rotation.y += 0.009;
+  controls.update();
   renderer.render(scene, camera);
 });
 
-window.addEventListener('resize', () => {
+window.addEventListener("resize", () => {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));

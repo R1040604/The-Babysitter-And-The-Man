@@ -1,6 +1,6 @@
-# Green Cube
+# Cozy Living Room
 
-A minimal Three.js scene with a slowly rotating green cube.
+A Three.js scene displaying `cozy_living_room.glb`.
 
 ## Run locally
 

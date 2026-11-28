@@ -1,4 +1,5 @@
 import * as THREE from 'three/webgpu';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import './style.css';
 
@@ -41,10 +42,17 @@ if (roof) {
 }
 
 camera.position.set(-0.65, 0.55, -0.65);
-camera.lookAt(0.15, 0.55, 0.05);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0.15, 0.55, 0.05);
+controls.enableDamping = true;
+controls.dampingFactor = 0.06;
+controls.minDistance = 0.2;
+controls.maxDistance = 4;
+controls.update();
 camera.updateProjectionMatrix();
 
 renderer.setAnimationLoop(() => {
+  controls.update();
   renderer.render(scene, camera);
 });
 

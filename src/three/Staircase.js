@@ -3,7 +3,7 @@ import * as THREE from "three/webgpu";
 export class Staircase extends THREE.Group {
   constructor({
     steps = 14,
-    stepHeight = 0.12,
+    stepHeight = 0.10,
     stepDepth = 0.2,
     width = 0.55,
     landingDepth = 0.55,

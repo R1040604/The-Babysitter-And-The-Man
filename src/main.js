@@ -42,21 +42,15 @@ if (roof) {
   roof.visible = false;
 }
 
-const roomBounds = new THREE.Box3().setFromObject(room);
-const roomSize = roomBounds.getSize(new THREE.Vector3());
-const roomCenter = roomBounds.getCenter(new THREE.Vector3());
 const staircase = new Staircase({
   steps: 12,
-  stepHeight: 0.12,
+  stepHeight: 0.10,
   stepDepth: 0.20,
   width: 0.55,
   landingDepth: 0.55,
 });
-staircase.position.set(
-  roomCenter.x + roomSize.x * 0.28,
-  roomBounds.min.y,
-  roomCenter.z - roomSize.z * 0.28,
-);
+staircase.position.set(0, 0, 0);
+staircase.rotation.y = Math.PI / 2;
 scene.add(staircase);
 
 camera.position.set(-0.65, 0.55, -0.65);

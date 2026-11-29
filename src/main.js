@@ -1,6 +1,7 @@
 import * as THREE from "three/webgpu";
 import {OrbitControls} from "three/addons/controls/OrbitControls.js";
 import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";
+import {Staircase} from "./three/Staircase.js";
 import "./style.css";
 
 const canvas = document.querySelector("#scene");
@@ -40,6 +41,17 @@ const roof = room.getObjectByName("Rooftop livingroom");
 if (roof) {
   roof.visible = false;
 }
+
+const staircase = new Staircase({
+  steps: 8,
+  stepHeight: 0.10,
+  stepDepth: 0.20,
+  width: 0.55,
+  landingDepth: 0.55,
+});
+staircase.position.set(-0.75, 0, -1.0);
+staircase.rotation.y = Math.PI;
+scene.add(staircase);
 
 camera.position.set(-0.65, 0.55, -0.65);
 const controls = new OrbitControls(camera, renderer.domElement);

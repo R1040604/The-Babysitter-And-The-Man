@@ -2,6 +2,13 @@
 
 A Three.js scene displaying `cozy_living_room.glb`.
 
+## Besturing
+
+Klik op **Start rondkijken** om de muis te koppelen. Kijk rond met de muis,
+beweeg met de pijltjestoetsen, WASD (QWERTY) of ZQSD (AZERTY), en druk op
+Escape om de muis vrij te geven. De camera blijft op vaste hoogte; er zijn nog
+geen botsingen met muren of meubels.
+
 ## Run locally
 
 ```sh

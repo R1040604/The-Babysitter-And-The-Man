@@ -22,3 +22,40 @@ body,
   width: 100%;
   height: 100%;
 }
+
+#controls-help {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 1.5rem;
+  background: rgb(16 21 18 / 55%);
+  text-align: center;
+}
+
+#controls-help[hidden] {
+  display: none;
+}
+
+#controls-help p {
+  margin: 0.25rem 0;
+}
+
+#start-button {
+  margin: 0.75rem 0;
+  padding: 0.75rem 1.25rem;
+  border: 0;
+  border-radius: 0.4rem;
+  color: #101512;
+  background: #f3f7f4;
+  font: inherit;
+  cursor: pointer;
+}
+
+#start-button:focus-visible {
+  outline: 3px solid #a6d7b1;
+  outline-offset: 3px;
+}

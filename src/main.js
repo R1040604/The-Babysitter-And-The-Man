@@ -61,7 +61,7 @@ const cameraHeight = camera.position.y;
 const controls = new PointerLockControls(camera, renderer.domElement);
 camera.updateProjectionMatrix();
 
-const movementSpeed = 0.5;
+const movementSpeed = 0.7;
 const pressedKeys = new Set();
 const movementKeys = new Set([
   "arrowup",

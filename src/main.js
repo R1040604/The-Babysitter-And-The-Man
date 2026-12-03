@@ -45,8 +45,8 @@ if (roof) {
 
 const staircase = new Staircase({
   steps: 8,
-  stepHeight: 0.10,
-  stepDepth: 0.20,
+  stepHeight: 0.1,
+  stepDepth: 0.2,
   width: 0.55,
   landingDepth: 0.55,
 });
@@ -63,6 +63,7 @@ hallway.position.set(-1.85, -0.114, -0.08);
 scene.add(hallway);
 
 camera.position.set(-3.2, 2.5, -4.1);
+camera.position.set(-0.65, 0.55, -0.65);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.target.set(-0.5, 0.55, -0.05);
 controls.enableDamping = true;

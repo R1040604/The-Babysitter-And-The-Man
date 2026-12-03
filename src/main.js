@@ -2,6 +2,7 @@ import * as THREE from "three/webgpu";
 import {OrbitControls} from "three/addons/controls/OrbitControls.js";
 import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";
 import {Hallway} from "./three/Hallway.js";
+import {RetroShader} from "./three/RetroShader.js";
 import {Staircase} from "./three/Staircase.js";
 import "./style.css";
 
@@ -72,9 +73,13 @@ controls.maxDistance = 8;
 controls.update();
 camera.updateProjectionMatrix();
 
+const retroShader = new RetroShader(renderer, scene, camera);
+const startTime = performance.now();
+
 renderer.setAnimationLoop(() => {
   controls.update();
-  renderer.render(scene, camera);
+  retroShader.uniforms.time.value = (performance.now() - startTime) / 1000;
+  retroShader.render();
 });
 
 window.addEventListener("resize", () => {

@@ -1,11 +1,13 @@
 import * as THREE from "three/webgpu";
-import {OrbitControls} from "three/addons/controls/OrbitControls.js";
+import {PointerLockControls} from "three/addons/controls/PointerLockControls.js";
 import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";
 import {Hallway} from "./three/Hallway.js";
 import {Staircase} from "./three/Staircase.js";
 import "./style.css";
 
 const canvas = document.querySelector("#scene");
+const instructions = document.querySelector("#controls-help");
+const startButton = document.querySelector("#start-button");
 const renderer = new THREE.WebGPURenderer({
   canvas,
   antialias: true,
@@ -64,6 +66,9 @@ scene.add(hallway);
 
 camera.position.set(-3.2, 2.5, -4.1);
 camera.position.set(-0.65, 0.55, -0.65);
+camera.lookAt(0.15, 0.55, 0.05);
+const cameraHeight = camera.position.y;
+const controls = new PointerLockControls(camera, renderer.domElement);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.target.set(-0.5, 0.55, -0.05);
 controls.enableDamping = true;
@@ -73,8 +78,83 @@ controls.maxDistance = 8;
 controls.update();
 camera.updateProjectionMatrix();
 
+const movementSpeed = 0.5;
+const pressedKeys = new Set();
+const movementKeys = new Set([
+  "arrowup",
+  "arrowdown",
+  "arrowleft",
+  "arrowright",
+  "w",
+  "a",
+  "s",
+  "d",
+  "z",
+  "q",
+]);
+const clock = new THREE.Clock();
+
+startButton.addEventListener("click", () => {
+  controls.lock();
+});
+
+controls.addEventListener("lock", () => {
+  instructions.hidden = true;
+});
+
+controls.addEventListener("unlock", () => {
+  pressedKeys.clear();
+  instructions.hidden = false;
+  startButton.textContent = "Klik om verder te gaan";
+});
+
+window.addEventListener("keydown", (event) => {
+  const key = event.key.toLowerCase();
+  if (!movementKeys.has(key)) {
+    return;
+  }
+
+  event.preventDefault();
+  if (controls.isLocked) {
+    pressedKeys.add(key);
+  }
+});
+
+window.addEventListener("keyup", (event) => {
+  pressedKeys.delete(event.key.toLowerCase());
+});
+
+window.addEventListener("blur", () => {
+  pressedKeys.clear();
+});
+
 renderer.setAnimationLoop(() => {
-  controls.update();
+  const delta = Math.min(clock.getDelta(), 0.05);
+  if (controls.isLocked) {
+    const forward =
+      Number(
+        pressedKeys.has("arrowup") ||
+          pressedKeys.has("w") ||
+          pressedKeys.has("z"),
+      ) - Number(pressedKeys.has("arrowdown") || pressedKeys.has("s"));
+    const right =
+      Number(pressedKeys.has("arrowright") || pressedKeys.has("d")) -
+      Number(
+        pressedKeys.has("arrowleft") ||
+          pressedKeys.has("a") ||
+          pressedKeys.has("q"),
+      );
+
+    const movementLength = Math.hypot(forward, right);
+    if (movementLength > 0) {
+      const distance = (movementSpeed * delta) / movementLength;
+      camera.updateMatrixWorld();
+      controls.moveForward(forward * distance);
+      controls.moveRight(right * distance);
+      camera.position.y = cameraHeight;
+    }
+  }
+
   renderer.render(scene, camera);
 });
 

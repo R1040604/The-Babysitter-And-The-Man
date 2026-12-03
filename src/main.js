@@ -73,11 +73,6 @@ camera.updateProjectionMatrix();
 
 const retroShader = new RetroShader(renderer, scene, camera);
 const startTime = performance.now();
-
-renderer.setAnimationLoop(() => {
-  controls.update();
-  retroShader.uniforms.time.value = (performance.now() - startTime) / 1000;
-  retroShader.render();
 const movementSpeed = 0.5;
 const pressedKeys = new Set();
 const movementKeys = new Set([
@@ -155,7 +150,8 @@ renderer.setAnimationLoop(() => {
     }
   }
 
-  renderer.render(scene, camera);
+  retroShader.uniforms.time.value = (performance.now() - startTime) / 1000;
+  retroShader.render();
 });
 
 window.addEventListener("resize", () => {

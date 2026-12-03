@@ -9,6 +9,12 @@ beweeg met de pijltjestoetsen, WASD (QWERTY) of ZQSD (AZERTY), en druk op
 Escape om de muis vrij te geven. De camera blijft op vaste hoogte; er zijn nog
 geen botsingen met muren of meubels.
 
+## Verlichting
+
+Het tv-scherm en de lampen hebben warme emissie en selectieve bloom. De
+tafellampen verlichten de kamer subtiel met warm puntlicht; het tv-scherm
+verlicht de kamer niet.
+
 ## Run locally
 
 ```sh

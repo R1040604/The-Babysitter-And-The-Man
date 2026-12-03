@@ -1,11 +1,15 @@
 import * as THREE from "three/webgpu";
+import {bloom} from "three/addons/tsl/display/BloomNode.js";
 import {
   Fn,
   clamp,
   dot,
+  emissive,
   float,
   fract,
   mix,
+  mrt,
+  output,
   pass,
   screenSize,
   sin,
@@ -36,7 +40,10 @@ export class RetroShader {
     };
 
     const scenePass = pass(scene, camera);
+    scenePass.setMRT(mrt({output, emissive}));
     const sceneColor = scenePass.getTextureNode("output");
+    const emissiveColor = scenePass.getTextureNode("emissive");
+    const bloomPass = bloom(emissiveColor, 0.3, 0.2, 0.5);
     const uniforms = this.uniforms;
 
     this.postProcessing = new THREE.PostProcessing(renderer);
@@ -51,9 +58,9 @@ export class RetroShader {
       );
       const chromaticOffset = centeredUv.mul(uniforms.aberration);
       const sourceColor = vec3(
-        sceneColor.sample(distortedUv.add(chromaticOffset)).r,
-        sceneColor.sample(distortedUv).g,
-        sceneColor.sample(distortedUv.sub(chromaticOffset)).b,
+        sceneColor.sample(distortedUv.add(chromaticOffset)).r.add(bloomPass.r),
+        sceneColor.sample(distortedUv).g.add(bloomPass.g),
+        sceneColor.sample(distortedUv.sub(chromaticOffset)).b.add(bloomPass.b),
       );
 
       const luminance = dot(sourceColor, vec3(0.2126, 0.7152, 0.0722));

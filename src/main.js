@@ -29,10 +29,10 @@ const camera = new THREE.PerspectiveCamera(
   100,
 );
 
-const ambientLight = new THREE.AmbientLight(0xffffff, 1.2);
+const ambientLight = new THREE.AmbientLight(0xffddb5, 1.2);
 scene.add(ambientLight);
 
-const directionalLight = new THREE.DirectionalLight(0xffffff, 2);
+const directionalLight = new THREE.DirectionalLight(0xffecd4, 2);
 directionalLight.position.set(3, 4, 5);
 scene.add(directionalLight);
 
@@ -40,6 +40,35 @@ const loader = new GLTFLoader();
 const model = await loader.loadAsync("/models/cozy_living_room.glb");
 const room = model.scene;
 scene.add(room);
+
+room.traverse((object) => {
+  if (!object.isMesh) {
+    return;
+  }
+
+  const materials = Array.isArray(object.material)
+    ? object.material
+    : [object.material];
+  for (const material of materials) {
+    if (material.name === "Cozy_Living_Room_E") {
+      material.emissive.set(0xffa553);
+      material.emissiveIntensity = 0.8;
+    } else if (material.name === "TV screen") {
+      material.emissive.set(0xffb45c);
+      material.emissiveIntensity = 1.1;
+    }
+  }
+});
+
+// These are the world-space centers of the two table-lamp emitters in the model.
+for (const position of [
+  [0.49, 0.34, 0.81],
+  [0.62, 0.34, -0.62],
+]) {
+  const lampLight = new THREE.PointLight(0xffa553, 0.9, 1.8, 2);
+  lampLight.position.set(...position);
+  scene.add(lampLight);
+}
 
 const roof = room.getObjectByName("Rooftop livingroom");
 if (roof) {

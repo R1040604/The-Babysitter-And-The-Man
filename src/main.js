@@ -61,7 +61,7 @@ const cameraHeight = camera.position.y;
 const controls = new PointerLockControls(camera, renderer.domElement);
 camera.updateProjectionMatrix();
 
-const movementSpeed = 1.5;
+const movementSpeed = 0.5;
 const pressedKeys = new Set();
 const movementKeys = new Set([
   "arrowup",
@@ -114,22 +114,19 @@ window.addEventListener("blur", () => {
 renderer.setAnimationLoop(() => {
   const delta = Math.min(clock.getDelta(), 0.05);
   if (controls.isLocked) {
-    const forward = Number(
-      pressedKeys.has("arrowup") ||
-      pressedKeys.has("w") ||
-      pressedKeys.has("z"),
-    ) - Number(
-      pressedKeys.has("arrowdown") ||
-      pressedKeys.has("s"),
-    );
-    const right = Number(
-      pressedKeys.has("arrowright") ||
-      pressedKeys.has("d"),
-    ) - Number(
-      pressedKeys.has("arrowleft") ||
-      pressedKeys.has("a") ||
-      pressedKeys.has("q"),
-    );
+    const forward =
+      Number(
+        pressedKeys.has("arrowup") ||
+          pressedKeys.has("w") ||
+          pressedKeys.has("z"),
+      ) - Number(pressedKeys.has("arrowdown") || pressedKeys.has("s"));
+    const right =
+      Number(pressedKeys.has("arrowright") || pressedKeys.has("d")) -
+      Number(
+        pressedKeys.has("arrowleft") ||
+          pressedKeys.has("a") ||
+          pressedKeys.has("q"),
+      );
 
     const movementLength = Math.hypot(forward, right);
     if (movementLength > 0) {

@@ -49,9 +49,10 @@ const staircase = new Staircase({
   width: 0.55,
   landingDepth: 0.55,
 });
-staircase.position.set(-0.75, 0, -1.0);
+staircase.position.set(-0.72, 0.1, -1.0);
 staircase.rotation.y = Math.PI;
 scene.add(staircase);
+
 
 camera.position.set(-0.65, 0.55, -0.65);
 const controls = new OrbitControls(camera, renderer.domElement);

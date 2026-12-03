@@ -1,6 +1,7 @@
 import * as THREE from "three/webgpu";
 import {PointerLockControls} from "three/addons/controls/PointerLockControls.js";
 import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";
+import {Hallway} from "./three/Hallway.js";
 import {Staircase} from "./three/Staircase.js";
 import "./style.css";
 
@@ -55,10 +56,26 @@ staircase.position.set(-0.72, 0.1, -1.0);
 staircase.rotation.y = Math.PI;
 scene.add(staircase);
 
+const hallway = new Hallway({
+  length: 2.54,
+  width: 1,
+  height: 1.26,
+});
+hallway.position.set(-1.85, -0.114, -0.08);
+scene.add(hallway);
+
+camera.position.set(-3.2, 2.5, -4.1);
 camera.position.set(-0.65, 0.55, -0.65);
 camera.lookAt(0.15, 0.55, 0.05);
 const cameraHeight = camera.position.y;
 const controls = new PointerLockControls(camera, renderer.domElement);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(-0.5, 0.55, -0.05);
+controls.enableDamping = true;
+controls.dampingFactor = 0.06;
+controls.minDistance = 0.2;
+controls.maxDistance = 8;
+controls.update();
 camera.updateProjectionMatrix();
 
 const movementSpeed = 0.5;

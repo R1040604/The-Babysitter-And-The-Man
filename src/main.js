@@ -1,6 +1,7 @@
 import * as THREE from "three/webgpu";
 import {PointerLockControls} from "three/addons/controls/PointerLockControls.js";
 import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";
+import {GUI} from "dat.gui";
 import {Hallway} from "./three/Hallway.js";
 import {RetroShader} from "./three/RetroShader.js";
 import {Staircase} from "./three/Staircase.js";
@@ -61,6 +62,7 @@ room.traverse((object) => {
 });
 
 // These are the world-space centers of the two table-lamp emitters in the model.
+const lampLights = [];
 for (const position of [
   [0.49, 0.34, 0.81],
   [0.62, 0.34, -0.62],
@@ -68,7 +70,41 @@ for (const position of [
   const lampLight = new THREE.PointLight(0xffa553, 0.9, 1.8, 2);
   lampLight.position.set(...position);
   scene.add(lampLight);
+  lampLights.push(lampLight);
 }
+
+const atmosphere = {
+  intensity: 0.9,
+  lightColor: "#ffa553",
+  tension: 0,
+};
+
+const gui = new GUI({title: "Woonkamer sfeer"});
+const updateLampLights = () => {
+  const tensionFactor = 1 - (atmosphere.tension / 5) * 0.7;
+  for (const lampLight of lampLights) {
+    lampLight.intensity = atmosphere.intensity * tensionFactor;
+  }
+};
+
+gui
+  .add(atmosphere, "intensity", 0, 2, 0.05)
+  .name("Lichtintensiteit")
+  .onChange(updateLampLights);
+
+gui
+  .addColor(atmosphere, "lightColor")
+  .name("Lichtkleur")
+  .onChange((value) => {
+    for (const lampLight of lampLights) {
+      lampLight.color.set(value);
+    }
+  });
+
+gui
+  .add(atmosphere, "tension", 0, 5, 1)
+  .name("Spanning")
+  .onChange(updateLampLights);
 
 const roof = room.getObjectByName("Rooftop livingroom");
 if (roof) {

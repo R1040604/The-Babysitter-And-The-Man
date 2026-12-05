@@ -19,6 +19,8 @@ await renderer.init();
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xc7d3cb);
@@ -46,6 +48,8 @@ room.traverse((object) => {
   if (!object.isMesh) {
     return;
   }
+  object.castShadow = true;
+  object.receiveShadow = true;
 
   const materials = Array.isArray(object.material)
     ? object.material
@@ -69,6 +73,12 @@ for (const position of [
 ]) {
   const lampLight = new THREE.PointLight(0xffa553, 0.9, 1.8, 2);
   lampLight.position.set(...position);
+  lampLight.castShadow = true;
+  lampLight.shadow.mapSize.set(1024, 1024);
+  lampLight.shadow.camera.near = 0.1;
+  lampLight.shadow.camera.far = 2.5;
+  lampLight.shadow.bias = -0.001;
+  lampLight.shadow.normalBias = 0.02;
   scene.add(lampLight);
   lampLights.push(lampLight);
 }

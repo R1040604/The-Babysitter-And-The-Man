@@ -53,5 +53,12 @@ export class Staircase extends THREE.Group {
       -(steps - 1) * stepDepth - landingDepth / 2,
     );
     this.add(landing);
+
+    this.traverse((object) => {
+      if (object.isMesh) {
+        object.castShadow = true;
+        object.receiveShadow = true;
+      }
+    });
   }
 }

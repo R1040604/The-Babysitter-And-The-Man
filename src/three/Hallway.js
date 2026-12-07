@@ -80,5 +80,12 @@ export class Hallway extends THREE.Group {
     );
     ceiling.position.y = height - ceilingThickness / 2;
     this.add(ceiling);
+
+    this.traverse((object) => {
+      if (object.isMesh) {
+        object.castShadow = true;
+        object.receiveShadow = true;
+      }
+    });
   }
 }

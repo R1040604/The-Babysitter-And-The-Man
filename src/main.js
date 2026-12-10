@@ -128,8 +128,9 @@ const staircase = new Staircase({
   width: 0.55,
   landingDepth: 0.55,
 });
-staircase.position.set(-0.72, 0.1, -1.0);
+staircase.position.set(-1.85, -0.034, -0.774);
 staircase.rotation.y = Math.PI;
+staircase.scale.setScalar(0.85);
 scene.add(staircase);
 
 const hallway = new Hallway({

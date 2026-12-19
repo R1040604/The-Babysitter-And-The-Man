@@ -32,8 +32,9 @@ body,
   justify-content: center;
   gap: 0.25rem;
   padding: 1.5rem;
-  background: rgb(16 21 18 / 55%);
+  background: rgb(16 21 18 / 68%);
   text-align: center;
+  overflow: hidden;
 }
 
 #controls-help[hidden] {
@@ -42,6 +43,56 @@ body,
 
 #controls-help p {
   margin: 0.25rem 0;
+}
+
+.game-introduction {
+  width: min(40rem, 100%);
+  max-height: 100%;
+  margin: 0 auto 0.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid rgb(243 247 244 / 18%);
+  border-radius: 0.6rem;
+  background: rgb(16 21 18 / 82%);
+  box-shadow: 0 0.5rem 2rem rgb(0 0 0 / 35%);
+}
+
+.game-introduction h1,
+.game-introduction h2,
+.game-introduction p {
+  max-width: 36rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.game-introduction h1,
+.game-introduction h2 {
+  line-height: 1.15;
+}
+
+.game-introduction h1 {
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+  font-size: clamp(1.5rem, 4vh, 2rem);
+}
+
+.game-introduction h2 {
+  margin-top: 0.75rem;
+  margin-bottom: 0.25rem;
+  font-size: clamp(1.05rem, 2.5vh, 1.25rem);
+}
+
+.game-introduction p {
+  line-height: 1.45;
+}
+
+.game-introduction .phone-line {
+  margin-top: 0.5rem;
+  font-weight: 700;
+}
+
+.game-introduction .horror-warning {
+  margin-top: 0.65rem;
+  color: #ffd8b0;
 }
 
 #start-button {
@@ -58,4 +109,54 @@ body,
 #start-button:focus-visible {
   outline: 3px solid #a6d7b1;
   outline-offset: 3px;
+}
+
+@media (max-width: 600px), (max-height: 700px) {
+  #controls-help {
+    gap: 0.1rem;
+    padding: 0.75rem;
+  }
+
+  .game-introduction {
+    margin-bottom: 0.25rem;
+    padding: 0.65rem 0.75rem;
+  }
+
+  .game-introduction h1 {
+    margin-bottom: 0.4rem;
+  }
+
+  .game-introduction h2 {
+    margin-top: 0.4rem;
+  }
+
+  .game-introduction p {
+    line-height: 1.35;
+  }
+
+  .game-introduction .horror-warning {
+    margin-top: 0.35rem;
+  }
+
+  #controls-help p {
+    margin: 0.15rem 0;
+  }
+
+  #start-button {
+    margin: 0.35rem 0;
+  }
+}
+
+@media (max-width: 600px) {
+  #controls-help {
+    font-size: 0.9rem;
+  }
+
+  .game-introduction h1 {
+    font-size: 1.35rem;
+  }
+
+  .game-introduction h2 {
+    font-size: 1.05rem;
+  }
 }

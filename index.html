@@ -1,24 +1,37 @@
 <!doctype html>
 <html lang="nl">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#101512" />
-    <title>Cozy living room</title>
-  </head>
-  <body>
-    <main id="app">
-      <canvas
-        id="scene"
-        aria-label="Een 3D-weergave van de gezellige woonkamer"
-      ></canvas>
-      <section id="controls-help" aria-live="polite">
-        <p>Kijk rond met je muis. Beweeg met de pijltjestoetsen, WASD of ZQSD.</p>
-        <p>Je blijft op dezelfde hoogte en kunt door objecten heen lopen.</p>
-        <button id="start-button" type="button">Start rondkijken</button>
-        <p>Druk op Escape om de muis vrij te geven.</p>
-      </section>
-    </main>
-    <script type="module" src="/src/main.js"></script>
-  </body>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101512" />
+  <title>Cozy living room</title>
+</head>
+
+<body>
+  <main id="app">
+    <canvas id="scene" aria-label="Een 3D-weergave van de gezellige woonkamer"></canvas>
+    <section id="controls-help" aria-live="polite">
+      <div class="game-introduction">
+        <h1>Het is avond.</h1>
+        <p>
+          Je bent een babysitter en je past op de kinderen boven in het huis.
+          De ouders komen pas morgenochtend terug.
+        </p>
+        <p class="phone-line">Dan gaat de telefoon.</p>
+        <h2>Wat moet je doen?</h2>
+        <p>
+          Onderzoek het huis en maak je keuzes. Jij bepaalt hoe de nacht afloopt.
+        </p>
+        <p class="horror-warning"><em>Let op: dit is een horrorspel.</em></p>
+      </div>
+      <p>Kijk rond met je muis. Beweeg met de pijltjestoetsen, WASD of ZQSD.</p>
+      <p>Je blijft op dezelfde hoogte en kunt door objecten heen lopen.</p>
+      <button id="start-button" type="button">Start rondkijken</button>
+      <p>Druk op Escape om de muis vrij te geven.</p>
+    </section>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+
 </html>

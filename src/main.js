@@ -5,6 +5,8 @@ import {GUI} from "dat.gui";
 import {Hallway} from "./three/Hallway.js";
 import {RetroShader} from "./three/RetroShader.js";
 import {Staircase} from "./three/Staircase.js";
+import {PhoneRing} from "./audio/PhoneRing.js";
+import {gameState} from "./state/gameState.js";
 import "./style.css";
 
 const canvas = document.querySelector("#scene");
@@ -84,6 +86,23 @@ const loader = new GLTFLoader();
 const model = await loader.loadAsync("/models/cozy_living_room.glb");
 const room = model.scene;
 scene.add(room);
+
+let phoneObject = null;
+const phoneNamePattern = /phone|telephone|telefoon|telefon/i;
+room.traverse((object) => {
+  if (!phoneObject && phoneNamePattern.test(object.name)) {
+    phoneObject = object;
+  }
+});
+if (!phoneObject) {
+  phoneObject = new THREE.Object3D();
+  phoneObject.name = "Phone audio fallback";
+  phoneObject.position.set(0.14, 0.76, 1.13);
+  room.add(phoneObject);
+  console.warn(
+    "Geen telefoon-mesh gevonden; de audio gebruikt een tijdelijk fallback-punt.",
+  );
+}
 
 room.traverse((object) => {
   if (!object.isMesh) {
@@ -205,6 +224,19 @@ const cameraHeight = camera.position.y;
 const controls = new PointerLockControls(camera, renderer.domElement);
 camera.updateProjectionMatrix();
 
+const phoneRing = new PhoneRing(camera, phoneObject, {
+  delaySeconds: 4,
+  refDistance: 1,
+  rolloffFactor: 1.5,
+  onRing: () => {
+    gameState.phase = "phoneRinging";
+  },
+  onChoice: (choice) => {
+    gameState.phoneChoice = choice;
+    gameState.phase = choice === "answer" ? "phoneCall" : "livingRoom";
+  },
+});
+
 const retroShader = new RetroShader(renderer, scene, camera);
 const startTime = performance.now();
 const movementSpeed = 0.5;
@@ -253,6 +285,7 @@ const updateLampFlicker = (delta) => {
 
 startButton.addEventListener("click", () => {
   controls.lock();
+  phoneRing.start();
 });
 
 controls.addEventListener("lock", () => {

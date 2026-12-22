@@ -34,12 +34,13 @@ export class PhoneVoice {
       return;
     }
 
+    const voice = this.getLowDutchVoice();
     this.utterance = new window.SpeechSynthesisUtterance(this.text);
     this.utterance.lang = "nl-NL";
-    this.utterance.pitch = 0.3;
+    this.utterance.pitch = 0.15;
     this.utterance.rate = 0.72;
     this.utterance.volume = 1;
-    this.utterance.voice = this.getLowDutchVoice();
+    this.utterance.voice = voice;
     this.utterance.onstart = () => {
       this.subtitle.textContent = this.text;
       this.subtitle.hidden = false;
@@ -47,6 +48,7 @@ export class PhoneVoice {
     this.utterance.onend = () => this.finish();
     this.utterance.onerror = () => this.finish();
 
+    window.speechSynthesis.cancel();
     window.speechSynthesis.speak(this.utterance);
   }
 
@@ -77,9 +79,11 @@ export class PhoneVoice {
   }
 
   destroy() {
-    if (window.speechSynthesis && this.utterance) {
+    if (window.speechSynthesis) {
       window.speechSynthesis.cancel();
     }
+    this.utterance = null;
     this.subtitle.remove();
   }
 }
+

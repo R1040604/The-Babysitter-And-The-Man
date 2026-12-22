@@ -111,6 +111,30 @@ body,
   outline-offset: 3px;
 }
 
+.phone-subtitle {
+  position: fixed;
+  left: 50%;
+  bottom: 2rem;
+  z-index: 30;
+  width: max-content;
+  max-width: calc(100% - 2rem);
+  transform: translateX(-50%);
+  padding: 0.75rem 1rem;
+  border: 1px solid rgb(243 247 244 / 24%);
+  border-radius: 0.35rem;
+  background: rgb(7 11 16 / 92%);
+  color: #f3f7f4;
+  box-shadow: 0 0.25rem 1.25rem rgb(0 0 0 / 55%);
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  line-height: 1.35;
+  text-align: center;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 90%);
+}
+
+.phone-subtitle[hidden] {
+  display: none;
+}
+
 @media (max-width: 600px), (max-height: 700px) {
   #controls-help {
     gap: 0.1rem;

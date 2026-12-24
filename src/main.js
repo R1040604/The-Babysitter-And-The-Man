@@ -6,6 +6,7 @@ import {Hallway} from "./three/Hallway.js";
 import {RetroShader} from "./three/RetroShader.js";
 import {Staircase} from "./three/Staircase.js";
 import {PhoneRing} from "./audio/PhoneRing.js";
+import {PhoneVoice} from "./audio/PhoneVoice.js";
 import {gameState} from "./state/gameState.js";
 import "./style.css";
 
@@ -224,6 +225,12 @@ const cameraHeight = camera.position.y;
 const controls = new PointerLockControls(camera, renderer.domElement);
 camera.updateProjectionMatrix();
 
+const phoneVoice = new PhoneVoice({
+  onCallEnded: () => {
+    gameState.phase = "livingRoom";
+  },
+});
+
 const phoneRing = new PhoneRing(camera, phoneObject, {
   delaySeconds: 4,
   refDistance: 1,
@@ -233,7 +240,12 @@ const phoneRing = new PhoneRing(camera, phoneObject, {
   },
   onChoice: (choice) => {
     gameState.phoneChoice = choice;
-    gameState.phase = choice === "answer" ? "phoneCall" : "livingRoom";
+    if (choice === "answer") {
+      gameState.phase = "phoneCall";
+      phoneVoice.start();
+    } else {
+      gameState.phase = "livingRoom";
+    }
   },
 });
 

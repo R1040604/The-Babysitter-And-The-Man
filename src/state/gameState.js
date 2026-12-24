@@ -1,5 +1,5 @@
 export const gameState = {
-  phase: "livingRoom",   // livingRoom | phoneRinging | phoneCall | hallway | ending
+  phase: "livingRoom",   // livingRoom | phoneRinging | phoneCall | postCallChoice | hallway | ending
   ignoreCount: 0,
   phoneChoice: null,     // "answer" | "ignore"
   upstairsChoice: null,  // "go" | "ignore"

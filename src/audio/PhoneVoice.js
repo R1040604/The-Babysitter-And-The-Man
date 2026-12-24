@@ -78,6 +78,14 @@ export class PhoneVoice {
     }
   }
 
+  reset() {
+    this.hasStarted = false;
+    this.hasFinished = false;
+    this.utterance = null;
+    this.subtitle.hidden = true;
+    this.subtitle.textContent = "";
+  }
+
   destroy() {
     if (window.speechSynthesis) {
       window.speechSynthesis.cancel();

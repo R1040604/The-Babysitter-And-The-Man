@@ -8,6 +8,7 @@ import {Staircase} from "./three/Staircase.js";
 import {PhoneRing} from "./audio/PhoneRing.js";
 import {PhoneVoice} from "./audio/PhoneVoice.js";
 import {Ending} from "./ui/Ending.js";
+import {PostCallChoices} from "./ui/PostCallChoices.js";
 import {gameState, resetGameState} from "./state/gameState.js";
 import "./style.css";
 
@@ -228,9 +229,26 @@ const cameraHeight = camera.position.y;
 const controls = new PointerLockControls(camera, renderer.domElement);
 camera.updateProjectionMatrix();
 
+const postCallChoices = new PostCallChoices((choice) => {
+  gameState.upstairsChoice = choice;
+  if (choice === "go") {
+    gameState.phase = "hallway";
+    postCallChoices.showObjective("Ga naar de kinderen", 6);
+  } else {
+    gameState.phase = "ending";
+    phoneRing.stop();
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+    controls.unlock();
+    ending.showEnding("ignoredPhone");
+  }
+});
+
 const phoneVoice = new PhoneVoice({
   onCallEnded: () => {
-    gameState.phase = "livingRoom";
+    gameState.phase = "postCallChoice";
+    postCallChoices.show();
   },
 });
 
@@ -267,6 +285,8 @@ const phoneRing = new PhoneRing(camera, phoneObject, {
 
 const ending = new Ending(() => {
   resetGameState();
+  postCallChoices.reset();
+  phoneVoice.reset();
   phoneRing.reset();
   camera.position.set(-0.65, 0.55, -0.65);
   camera.lookAt(0.15, 0.55, 0.05);

@@ -1,7 +1,7 @@
 export class PhoneVoice {
   constructor(options = {}) {
     this.text =
-      options.text ?? "Moet je niet bij de kinderen gaan checken?";
+      options.text ?? "Moet je niet eens bij de kinderen gaan kijken?";
     this.onCallEnded = options.onCallEnded;
     this.hasStarted = false;
     this.hasFinished = false;
@@ -37,8 +37,8 @@ export class PhoneVoice {
     const voice = this.getLowDutchVoice();
     this.utterance = new window.SpeechSynthesisUtterance(this.text);
     this.utterance.lang = "nl-NL";
-    this.utterance.pitch = 0.15;
-    this.utterance.rate = 0.72;
+    this.utterance.pitch = 0.08;
+    this.utterance.rate = 0.68;
     this.utterance.volume = 1;
     this.utterance.voice = voice;
     this.utterance.onstart = () => {
@@ -55,11 +55,11 @@ export class PhoneVoice {
   getLowDutchVoice() {
     const voices = window.speechSynthesis.getVoices();
     const dutchVoices = voices.filter((voice) =>
-      voice.lang.toLowerCase().startsWith("nl"),
+      voice.lang?.toLowerCase().startsWith("nl"),
     );
     const maleVoicePattern = /male|masculine|\bman\b|coert|ruben|bram|martijn/i;
     return (
-      dutchVoices.find((voice) => maleVoicePattern.test(voice.name)) ??
+      dutchVoices.find((voice) => maleVoicePattern.test(voice.name ?? "")) ??
       dutchVoices[0] ??
       null
     );

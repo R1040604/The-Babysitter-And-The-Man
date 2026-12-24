@@ -7,8 +7,11 @@ import {RetroShader} from "./three/RetroShader.js";
 import {Staircase} from "./three/Staircase.js";
 import {PhoneRing} from "./audio/PhoneRing.js";
 import {PhoneVoice} from "./audio/PhoneVoice.js";
-import {gameState} from "./state/gameState.js";
+import {Ending} from "./ui/Ending.js";
+import {gameState, resetGameState} from "./state/gameState.js";
 import "./style.css";
+
+const RE_RING_DELAY = 8;
 
 const canvas = document.querySelector("#scene");
 const instructions = document.querySelector("#controls-help");
@@ -237,6 +240,7 @@ const phoneRing = new PhoneRing(camera, phoneObject, {
   rolloffFactor: 1.5,
   onRing: () => {
     gameState.phase = "phoneRinging";
+    gameState.tension += 1;
   },
   onChoice: (choice) => {
     gameState.phoneChoice = choice;
@@ -244,9 +248,35 @@ const phoneRing = new PhoneRing(camera, phoneObject, {
       gameState.phase = "phoneCall";
       phoneVoice.start();
     } else {
-      gameState.phase = "livingRoom";
+      gameState.ignoreCount += 1;
+      if (gameState.ignoreCount >= 3) {
+        gameState.phase = "ending";
+        phoneRing.stop();
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+        controls.unlock();
+        ending.showEnding("ignoredPhone");
+      } else {
+        gameState.phase = "livingRoom";
+        phoneRing.scheduleRing(RE_RING_DELAY);
+      }
     }
   },
+});
+
+const ending = new Ending(() => {
+  resetGameState();
+  phoneRing.reset();
+  camera.position.set(-0.65, 0.55, -0.65);
+  camera.lookAt(0.15, 0.55, 0.05);
+  atmosphere.tension = 0;
+  lampFlickerFactor = 1;
+  flickerCooldown = 5;
+  flickerTimer = 0;
+  flickerStep = 0;
+  updateLampLights();
+  startButton.textContent = "Start rondkijken";
 });
 
 const retroShader = new RetroShader(renderer, scene, camera);

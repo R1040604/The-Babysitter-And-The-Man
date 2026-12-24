@@ -89,10 +89,23 @@ export class PhoneRing {
       context.resume();
     }
 
+    this.scheduleRing(this.delaySeconds);
+  }
+
+  scheduleRing(delaySeconds) {
+    this.clearScheduledRing();
+    this.choice = null;
     this.timeoutId = window.setTimeout(() => {
       this.timeoutId = null;
       this.beginRing();
-    }, this.delaySeconds * 1000);
+    }, delaySeconds * 1000);
+  }
+
+  clearScheduledRing() {
+    if (this.timeoutId !== null) {
+      window.clearTimeout(this.timeoutId);
+      this.timeoutId = null;
+    }
   }
 
   async beginRing() {
@@ -163,6 +176,7 @@ export class PhoneRing {
       return;
     }
 
+    this.clearScheduledRing();
     this.choice = choice;
     this.isRinging = false;
     if (this.audio.isPlaying) {
@@ -175,13 +189,22 @@ export class PhoneRing {
     }
   }
 
-  destroy() {
-    if (this.timeoutId !== null) {
-      window.clearTimeout(this.timeoutId);
-    }
+  stop() {
+    this.clearScheduledRing();
     if (this.audio.isPlaying) {
       this.audio.stop();
     }
+    this.isRinging = false;
+    this.ui.hidden = true;
+  }
+
+  reset() {
+    this.stop();
+    this.choice = null;
+  }
+
+  destroy() {
+    this.stop();
     window.removeEventListener("keydown", this.handleKeyDown);
     this.ui.remove();
   }

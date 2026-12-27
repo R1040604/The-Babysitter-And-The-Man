@@ -8,6 +8,7 @@ import {Staircase} from "./three/Staircase.js";
 import {PhoneRing} from "./audio/PhoneRing.js";
 import {PhoneVoice} from "./audio/PhoneVoice.js";
 import {Footsteps} from "./audio/Footsteps.js";
+import {Wind} from "./audio/Wind.js";
 import {Ending} from "./ui/Ending.js";
 import {PostCallChoices} from "./ui/PostCallChoices.js";
 import {gameState, resetGameState} from "./state/gameState.js";
@@ -288,12 +289,14 @@ const footsteps = new Footsteps(phoneRing.listener, {
   interval: 0.5,
   volume: 0.3,
 });
+const wind = new Wind(phoneRing.listener);
 
 const ending = new Ending(() => {
   resetGameState();
   postCallChoices.reset();
   phoneVoice.reset();
   phoneRing.reset();
+  wind.stop();
   camera.position.set(-0.65, 0.55, -0.65);
   camera.lookAt(0.15, 0.55, 0.05);
   atmosphere.tension = 0;
@@ -354,6 +357,7 @@ const updateLampFlicker = (delta) => {
 startButton.addEventListener("click", () => {
   controls.lock();
   phoneRing.start();
+  wind.start();
 });
 
 controls.addEventListener("lock", () => {
@@ -389,6 +393,9 @@ window.addEventListener("blur", () => {
 renderer.setAnimationLoop(() => {
   const delta = Math.min(clock.getDelta(), 0.05);
   updateLampFlicker(delta);
+  if (gameState.phase === "ending") {
+    wind.fadeOut(2.5);
+  }
   let isMoving = false;
   if (controls.isLocked) {
     const forward =

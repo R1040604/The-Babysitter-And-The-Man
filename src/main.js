@@ -7,6 +7,7 @@ import {RetroShader} from "./three/RetroShader.js";
 import {Staircase} from "./three/Staircase.js";
 import {PhoneRing} from "./audio/PhoneRing.js";
 import {PhoneVoice} from "./audio/PhoneVoice.js";
+import {Footsteps} from "./audio/Footsteps.js";
 import {Ending} from "./ui/Ending.js";
 import {PostCallChoices} from "./ui/PostCallChoices.js";
 import {gameState, resetGameState} from "./state/gameState.js";
@@ -283,6 +284,11 @@ const phoneRing = new PhoneRing(camera, phoneObject, {
   },
 });
 
+const footsteps = new Footsteps(phoneRing.listener, {
+  interval: 0.5,
+  volume: 0.3,
+});
+
 const ending = new Ending(() => {
   resetGameState();
   postCallChoices.reset();
@@ -383,6 +389,7 @@ window.addEventListener("blur", () => {
 renderer.setAnimationLoop(() => {
   const delta = Math.min(clock.getDelta(), 0.05);
   updateLampFlicker(delta);
+  let isMoving = false;
   if (controls.isLocked) {
     const forward =
       Number(
@@ -400,6 +407,7 @@ renderer.setAnimationLoop(() => {
 
     const movementLength = Math.hypot(forward, right);
     if (movementLength > 0) {
+      isMoving = true;
       const distance = (movementSpeed * delta) / movementLength;
       camera.updateMatrixWorld();
       controls.moveForward(forward * distance);
@@ -407,6 +415,11 @@ renderer.setAnimationLoop(() => {
       camera.position.y = cameraHeight;
     }
   }
+
+  footsteps.update(
+    isMoving && controls.isLocked && gameState.phase !== "ending",
+    delta,
+  );
 
   retroShader.uniforms.time.value = (performance.now() - startTime) / 1000;
   retroShader.render();

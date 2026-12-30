@@ -38,7 +38,13 @@ export class Ending {
         text-align: center;
       }
       .ending-screen[hidden] { display: none; }
-      .ending-screen h1 { margin: 0; font-size: clamp(2rem, 6vw, 4rem); }
+      .ending-screen h1 {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(2rem, 6vw, 4rem);
+        letter-spacing: 0.02em;
+        text-shadow: 0 2px 14px rgb(0 0 0 / 80%);
+      }
       .ending-screen blockquote {
         max-width: 34rem;
         margin: 0;

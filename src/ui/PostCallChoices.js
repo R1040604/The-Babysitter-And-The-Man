@@ -55,7 +55,7 @@ export class PostCallChoices {
         border-radius: 0.35rem;
         background: rgb(7 11 16 / 92%);
         color: #f3f7f4;
-        font-family: var(--font-display);
+        font-family: var(--font-interface);
         font-weight: 700;
         font-size: clamp(1.1rem, 2.5vw, 1.5rem);
         letter-spacing: 0.025em;

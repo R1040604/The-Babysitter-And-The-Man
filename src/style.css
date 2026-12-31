@@ -70,7 +70,7 @@ body,
 .game-introduction h1,
 .game-introduction h2 {
   line-height: 1.15;
-  font-family: var(--font-display);
+  font-family: var(--font-interface);
 }
 
 .game-introduction h1 {
@@ -101,7 +101,8 @@ body,
 }
 
 .phone-subtitle,
-.post-call-objective {
+.note-text,
+[data-retro-text] {
   font-family: var(--font-display);
   font-weight: 700;
   letter-spacing: 0.025em;

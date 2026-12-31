@@ -132,6 +132,7 @@ room.traverse((object) => {
   }
 });
 
+
 const windowSky = new THREE.Mesh(
   new THREE.PlaneGeometry(1.1, 0.6),
   new THREE.MeshBasicMaterial({
@@ -377,7 +378,7 @@ window.addEventListener("keydown", (event) => {
   }
 
   event.preventDefault();
-  if (controls.isLocked) {
+  if (instructions.hidden) {
     pressedKeys.add(key);
   }
 });
@@ -397,7 +398,7 @@ renderer.setAnimationLoop(() => {
     wind.fadeOut(2.5);
   }
   let isMoving = false;
-  if (controls.isLocked) {
+  if (instructions.hidden) {
     const forward =
       Number(
         pressedKeys.has("arrowup") ||
@@ -424,7 +425,7 @@ renderer.setAnimationLoop(() => {
   }
 
   footsteps.update(
-    isMoving && controls.isLocked && gameState.phase !== "ending",
+    isMoving && instructions.hidden && gameState.phase !== "ending",
     delta,
   );
 

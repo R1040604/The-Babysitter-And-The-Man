@@ -91,6 +91,10 @@ body,
   line-height: 1.45;
 }
 
+.controls-instruction {
+  font-family: var(--font-interface);
+}
+
 .game-introduction p,
 .post-call-choices button,
 .phone-choice-ui button,

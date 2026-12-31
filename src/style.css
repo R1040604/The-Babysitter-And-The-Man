@@ -1,7 +1,10 @@
 :root {
-  font-family: system-ui, sans-serif;
+  --font-display: "Special Elite", "Courier New", monospace;
+  --font-interface: "IBM Plex Sans", system-ui, sans-serif;
+  font-family: var(--font-interface);
   color: #f3f7f4;
   background: #101512;
+  font-synthesis: none;
 }
 
 * {
@@ -67,22 +70,55 @@ body,
 .game-introduction h1,
 .game-introduction h2 {
   line-height: 1.15;
+  font-family: var(--font-interface);
 }
 
 .game-introduction h1 {
   margin-top: 0;
   margin-bottom: 0.75rem;
-  font-size: clamp(1.5rem, 4vh, 2rem);
+  font-size: clamp(1.65rem, 4vh, 2.15rem);
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 12px rgb(0 0 0 / 70%);
 }
 
 .game-introduction h2 {
   margin-top: 0.75rem;
   margin-bottom: 0.25rem;
-  font-size: clamp(1.05rem, 2.5vh, 1.25rem);
+  font-size: clamp(1.1rem, 2.5vh, 1.3rem);
 }
 
 .game-introduction p {
   line-height: 1.45;
+}
+
+.game-introduction p,
+.post-call-choices button,
+.phone-choice-ui button,
+.ending-screen blockquote,
+.ending-screen button,
+#start-button {
+  font-family: var(--font-interface);
+}
+
+.phone-subtitle,
+.note-text,
+[data-retro-text] {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  text-shadow:
+    0 1px 0 rgb(243 247 244 / 35%),
+    0 2px 8px rgb(0 0 0 / 90%);
+}
+
+.game-introduction strong,
+.game-introduction em,
+.game-introduction button,
+#start-button,
+.phone-choice-ui button,
+.post-call-choices button,
+.ending-screen button {
+  font-weight: 700;
 }
 
 .game-introduction .phone-line {
@@ -109,6 +145,11 @@ body,
 #start-button:focus-visible {
   outline: 3px solid #a6d7b1;
   outline-offset: 3px;
+}
+
+.dg,
+.dg * {
+  font-family: var(--font-interface);
 }
 
 .phone-subtitle {

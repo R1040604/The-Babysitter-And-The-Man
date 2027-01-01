@@ -9,6 +9,7 @@ import {PhoneRing} from "./audio/PhoneRing.js";
 import {PhoneVoice} from "./audio/PhoneVoice.js";
 import {Footsteps} from "./audio/Footsteps.js";
 import {Wind} from "./audio/Wind.js";
+import {TvStatic} from "./audio/TvStatic.js";
 import {Ending} from "./ui/Ending.js";
 import {PostCallChoices} from "./ui/PostCallChoices.js";
 import {gameState, resetGameState} from "./state/gameState.js";
@@ -108,6 +109,23 @@ if (!phoneObject) {
   room.add(phoneObject);
   console.warn(
     "Geen telefoon-mesh gevonden; de audio gebruikt een tijdelijk fallback-punt.",
+  );
+}
+
+let tvObject = null;
+const tvNamePattern = /tv|television|televis|monitor/i;
+room.traverse((object) => {
+  if (!tvObject && tvNamePattern.test(object.name)) {
+    tvObject = object;
+  }
+});
+if (!tvObject) {
+  tvObject = new THREE.Object3D();
+  tvObject.name = "TV audio fallback";
+  tvObject.position.set(-0.82, 0.38, 0.17);
+  room.add(tvObject);
+  console.warn(
+    "Geen TV-mesh gevonden; de televisieruis gebruikt een tijdelijk fallback-punt.",
   );
 }
 
@@ -290,6 +308,10 @@ const footsteps = new Footsteps(phoneRing.listener, {
   volume: 0.3,
 });
 const wind = new Wind(phoneRing.listener);
+const tvStatic = new TvStatic(phoneRing.listener, tvObject, {
+  volume: 0.09,
+  fadeSeconds: 0.8,
+});
 
 const ending = new Ending(() => {
   resetGameState();
@@ -297,6 +319,7 @@ const ending = new Ending(() => {
   phoneVoice.reset();
   phoneRing.reset();
   wind.stop();
+  tvStatic.stop();
   camera.position.set(-0.65, 0.55, -0.65);
   camera.lookAt(0.15, 0.55, 0.05);
   atmosphere.tension = 0;
@@ -358,6 +381,7 @@ startButton.addEventListener("click", () => {
   controls.lock();
   phoneRing.start();
   wind.start();
+  tvStatic.start();
 });
 
 controls.addEventListener("lock", () => {
@@ -393,6 +417,9 @@ window.addEventListener("blur", () => {
 renderer.setAnimationLoop(() => {
   const delta = Math.min(clock.getDelta(), 0.05);
   updateLampFlicker(delta);
+  tvStatic.setInLivingRoom(
+    gameState.phase !== "hallway" && gameState.phase !== "ending",
+  );
   if (gameState.phase === "ending") {
     wind.fadeOut(2.5);
   }

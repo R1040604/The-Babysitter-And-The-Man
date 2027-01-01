@@ -1,6 +1,6 @@
 import * as THREE from "three";
 
-export const TV_STATIC_VOLUME = 0.09;
+export const TV_STATIC_VOLUME = 0.18;
 
 export class TvStatic {
   constructor(listener, tvObject, options = {}) {
@@ -49,16 +49,16 @@ export class TvStatic {
             : 1;
 
       channel[index] =
-        (whiteNoise * 0.12 + lowNoise * 0.62) *
+        (whiteNoise * 0.18 + lowNoise * 0.82) *
         oldTvPulse *
         Math.max(0, edge) *
-        0.42;
+        0.48;
     }
 
     return buffer;
   }
 
-  start() {
+  async start() {
     this.isInLivingRoom = true;
     if (this.fadeTimeout !== null) {
       window.clearTimeout(this.fadeTimeout);
@@ -67,7 +67,16 @@ export class TvStatic {
 
     const context = this.listener.context;
     if (context.state === "suspended") {
-      context.resume();
+      try {
+        await context.resume();
+      } catch (error) {
+        console.error("De TV-ruis kon de audiocontext niet starten.", error);
+        return;
+      }
+    }
+
+    if (!this.isInLivingRoom) {
+      return;
     }
 
     if (!this.audio.isPlaying) {

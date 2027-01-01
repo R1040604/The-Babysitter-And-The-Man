@@ -309,7 +309,7 @@ const footsteps = new Footsteps(phoneRing.listener, {
 });
 const wind = new Wind(phoneRing.listener);
 const tvStatic = new TvStatic(phoneRing.listener, tvObject, {
-  volume: 0.09,
+  volume: 0.18,
   fadeSeconds: 0.8,
 });
 
